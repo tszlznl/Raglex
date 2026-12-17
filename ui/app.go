@@ -815,7 +815,7 @@ func Run() error {
 
 func (a *App) applyConfig(cfg config.Config) {
 	a.cfg = cfg
-	if cfg.Language == i18n.ZhHant || cfg.Language == i18n.En || cfg.Language == i18n.Ja {
+	if cfg.Language == i18n.ZhHant || cfg.Language == i18n.ZhHans || cfg.Language == i18n.En || cfg.Language == i18n.Ja {
 		a.lang = cfg.Language
 	}
 	if cfg.SignalingURL != "" {
@@ -1147,7 +1147,7 @@ func (a *App) resetCustomTheme() {
 func (a *App) t(key string) string { return i18n.T(a.lang, key) }
 
 func (a *App) setLang(lang string) {
-	if lang != i18n.ZhHant && lang != i18n.En && lang != i18n.Ja {
+	if lang != i18n.ZhHant && lang != i18n.ZhHans && lang != i18n.En && lang != i18n.Ja {
 		return
 	}
 	a.lang = lang
@@ -1323,7 +1323,7 @@ func (a *App) attach(lib *library.Library, root string) {
 	a.queued = map[string]bool{}
 	a.clearBitmapSignals()
 	if purged, err := lib.PurgeAuxiliarySidecars(); err == nil && purged > 0 {
-		a.notify(fmt.Sprintf("已自動清理 %d 個輔助附屬檔 (metadata.json / thumbnail)", purged))
+		a.notify(fmt.Sprintf(a.t("library.purgedAux"), purged))
 	}
 	a.autoSyncSuppress = true
 	a.reload()

@@ -25,10 +25,11 @@ func TestFormatVerbParity(t *testing.T) {
 	}
 	for _, p := range pairs {
 		vZh := verbs(p.zh)
+		vZhHans := verbs(p.zhHans)
 		vEn := verbs(p.en)
 		vJa := verbs(p.ja)
-		if vZh != vEn || vZh != vJa {
-			t.Errorf("format verbs mismatch for key %q: zh=%q en=%q ja=%q", p.key, vZh, vEn, vJa)
+		if vZh != vEn || vZh != vJa || vZh != vZhHans {
+			t.Errorf("format verbs mismatch for key %q: zh=%q zhHans=%q en=%q ja=%q", p.key, vZh, vZhHans, vEn, vJa)
 		}
 	}
 }
@@ -39,6 +40,22 @@ func TestChineseLocalesUseTraditional(t *testing.T) {
 	}
 	if isChinese("en-US") || isChinese("ja-JP") || isChinese("C") || isChinese("") {
 		t.Fatal("non-chinese locales")
+	}
+}
+
+func TestSimplifiedChineseLocales(t *testing.T) {
+	for _, s := range []string{"zh-CN", "zh_CN.UTF-8", "zh-SG", "zh-Hans", "Chinese (Simplified)"} {
+		if lang, ok := chineseLang(s); !ok || lang != ZhHans {
+			t.Errorf("chineseLang(%q) = %q, %v; want %q", s, lang, ok, ZhHans)
+		}
+	}
+	for _, s := range []string{"zh-TW", "zh_HK.UTF-8", "zh-Hant", "Chinese (Traditional)"} {
+		if lang, ok := chineseLang(s); !ok || lang != ZhHant {
+			t.Errorf("chineseLang(%q) = %q, %v; want %q", s, lang, ok, ZhHant)
+		}
+	}
+	if _, ok := chineseLang("en-US"); ok {
+		t.Fatal("en-US should not be Chinese")
 	}
 }
 
@@ -60,6 +77,9 @@ func TestTFallsBack(t *testing.T) {
 	}
 	if T(Ja, "welcome.choose") != "フォルダを選択" {
 		t.Fatal(T(Ja, "welcome.choose"))
+	}
+	if T(ZhHans, "welcome.choose") != "选择文件夹" {
+		t.Fatal(T(ZhHans, "welcome.choose"))
 	}
 	if T("fr", "welcome.choose") != "Choose a folder" {
 		t.Fatal("fallback")

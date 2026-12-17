@@ -127,6 +127,9 @@ func (a *App) loadSVGPreview(asset model.Asset) {
 func (a *App) loadFontPreview(asset model.Asset) {
 	if a.previewFontText == "" {
 		a.previewFontText = "設計靈感 The quick brown fox 0123456789"
+		if a.lang == i18nZhHans {
+			a.previewFontText = "设计灵感 The quick brown fox 0123456789"
+		}
 	}
 	if a.previewFontSize < 16 {
 		a.previewFontSize = 44

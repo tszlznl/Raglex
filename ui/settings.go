@@ -708,18 +708,22 @@ func (a *App) settingsGeneralTab() {
 		a.settingsItemRow("lang", iconGlobe, a.t("pref.lang"), "", func() {
 			sel := 0
 			switch a.lang {
-			case i18nEn:
+			case i18nZhHans:
 				sel = 1
-			case i18nJa:
+			case i18nEn:
 				sel = 2
+			case i18nJa:
+				sel = 3
 			}
-			a.arcPillTabs("pref-lang", sel, []string{"繁體中文", "English", "日本語"}, func(idx int) {
+			a.arcPillTabs("pref-lang", sel, []string{"繁體中文", "简体中文", "English", "日本語"}, func(idx int) {
 				switch idx {
 				case 0:
 					a.setLang(i18nZh)
 				case 1:
-					a.setLang(i18nEn)
+					a.setLang(i18nZhHans)
 				case 2:
+					a.setLang(i18nEn)
+				case 3:
 					a.setLang(i18nJa)
 				}
 			})

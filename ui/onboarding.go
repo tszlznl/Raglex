@@ -98,18 +98,22 @@ func (a *App) onboardingModal() {
 
 							sel := 0
 							switch a.lang {
-							case i18nEn:
+							case i18nZhHans:
 								sel = 1
-							case i18nJa:
+							case i18nEn:
 								sel = 2
+							case i18nJa:
+								sel = 3
 							}
-							a.arcPillTabs("ob-lang", sel, []string{"中文", "EN", "日本語"}, func(idx int) {
+							a.arcPillTabs("ob-lang", sel, []string{"中文", "简体", "EN", "日本語"}, func(idx int) {
 								switch idx {
 								case 0:
 									a.setLang(i18nZh)
 								case 1:
-									a.setLang(i18nEn)
+									a.setLang(i18nZhHans)
 								case 2:
+									a.setLang(i18nEn)
+								case 3:
 									a.setLang(i18nJa)
 								}
 							})

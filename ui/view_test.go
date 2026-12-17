@@ -37,6 +37,12 @@ func TestLanguageToggleChangesWelcome(t *testing.T) {
 	if tt.HasText("Choose a folder") {
 		t.Fatal("english label still visible")
 	}
+	if err := tt.Click("简体"); err != nil {
+		t.Fatal(err)
+	}
+	if !tt.HasText("选择文件夹") {
+		t.Fatalf("simplified chinese welcome missing, texts: %v", tt.Texts())
+	}
 	if err := tt.Click("EN"); err != nil {
 		t.Fatal(err)
 	}

@@ -5,6 +5,7 @@
 <p align="center">
   <a href="README.md">English</a> &nbsp;·&nbsp;
   <a href="README.zh-TW.md"><strong>繁體中文</strong></a> &nbsp;·&nbsp;
+  <a href="README.zh-CN.md">简体中文</a> &nbsp;·&nbsp;
   <a href="README.ja.md">日本語</a> &nbsp;·&nbsp;
   <a href="https://raglex.sorai.tw">官方網站</a> &nbsp;·&nbsp;
   <a href="https://raglex.sorai.tw/docs">使用文件</a>
